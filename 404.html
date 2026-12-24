@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found (404) | Wings Vacation</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/webp" href="./assets/logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./css/wings-ai.css" />
+</head>
+<body>
+  <header class="top-bar scrolled" id="topBar">
+    <a href="index.html" class="brand-logo" aria-label="Wings Vacation Home">
+      <img src="./assets/logo.webp" alt="Wings Vacation Logo" decoding="async" />
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About us</a></li>
+        <li><a href="destination.html" class="nav-link">Destinations</a></li>
+        <li><a href="packages.html" class="nav-link">Packages</a></li>
+        <li><a href="service.html" class="nav-link">Services</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="contact.html#contact-main" class="capsule-cta">Book a trip</a>
+    </div>
+  </header>
+
+  <main style="min-height: 75vh; display: flex; align-items: center; justify-content: center; padding: 130px 20px 60px; background: #F1F5FF; color: #111827; text-align: center;">
+    <div style="max-width: 560px; background: #ffffff; padding: 2.5rem; border-radius: 14px; border: 1px solid #dbe4f5; box-shadow: 0 12px 30px rgba(3, 70, 148, 0.08);">
+      <span class="about-eyebrow">Error 404</span>
+      <h1 style="color: #034694; font-size: 2.4rem; margin: 0.5rem 0 0.75rem;">Destination Not Found</h1>
+      <p style="color: #4b5563; line-height: 1.6; margin-bottom: 1.75rem;">
+        The page you are looking for may have moved or no longer exists. Explore our destinations, tour packages, or return to the homepage.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
+        <a href="index.html" class="pkg-opt-view-btn"><span>Go to Home</span></a>
+        <a href="destination.html" class="pkg-opt-enquire-btn"><span>Explore Destinations</span></a>
+        <a href="packages.html" class="pkg-opt-enquire-btn"><span>Browse Packages</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-container">
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear">2026</span> Wings Vacation. All rights reserved. &bull; <a href="privacy-policy.html">Privacy Policy</a> &bull; <a href="terms.html">Terms &amp; Conditions</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="./data/destinations-data.js" defer></script>
+  <script src="./js/data-store.js" defer></script>
+  <script src="./js/common.js" defer></script>
+  <script src="./js/wings-ai.js" defer></script>
+</body>
+</html>

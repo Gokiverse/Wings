@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destination Details | Wings Vacation</title>
+  <meta name="description" content="Explore destination highlights, best time to visit, tourist attractions, and curated tour packages with Wings Vacation." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/webp" href="./assets/logo.webp" />
+  <link rel="apple-touch-icon" href="./assets/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./css/wings-ai.css" />
+</head>
+<body>
+  <header class="top-bar" id="topBar">
+    <a href="index.html" class="brand-logo" aria-label="Wings Vacation Home">
+      <img src="./assets/logo.webp" alt="Wings Vacation Logo" decoding="async" fetchpriority="high" />
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About us</a></li>
+        <li class="destinations-dropdown" id="destinationsDropdown">
+          <div class="destinations-dropdown-control">
+            <a href="destination.html" class="nav-link active">Destinations</a>
+            <button type="button" class="destinations-dropdown-btn" id="destinationsDropdownBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="destinationsMenu" aria-label="Toggle Destinations Menu">
+              <svg class="destinations-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="destinations-mega-menu" id="destinationsMenu" role="menu" aria-label="Destinations by Continent">
+            <div class="nav-dest-top-controls">
+              <div class="nav-dest-search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="search" id="navDestSearchInput" class="nav-dest-search-input" placeholder="Search destination places..." aria-label="Search destination places" autocomplete="off" />
+              </div>
+              <div class="nav-dest-slide-toggle" id="navDestSlideToggle" role="tablist" aria-label="Tour scope">
+                <span class="nav-scope-slider" aria-hidden="true"></span>
+                <button type="button" class="nav-scope-btn active" role="tab" aria-selected="true" data-nav-scope="international">International Tour</button>
+                <button type="button" class="nav-scope-btn" role="tab" aria-selected="false" data-nav-scope="domestic">Domestic Tour</button>
+              </div>
+            </div>
+            <div class="destinations-continents-row" id="navContinentsRow" role="tablist" aria-label="Seven Continents">
+              <button type="button" class="nav-continent-btn active" role="tab" aria-selected="true" data-nav-continent="asia">Asia</button>
+              <button type="button" class="nav-continent-btn" role="tab" aria-selected="false" data-nav-continent="europe">Europe</button>
+              <button type="button" class="nav-continent-btn" role="tab" aria-selected="false" data-nav-continent="africa">Africa</button>
+              <button type="button" class="nav-continent-btn" role="tab" aria-selected="false" data-nav-continent="north-america">North America</button>
+              <button type="button" class="nav-continent-btn" role="tab" aria-selected="false" data-nav-continent="south-america">South America</button>
+              <button type="button" class="nav-continent-btn" role="tab" aria-selected="false" data-nav-continent="oceania">Oceania</button>
+              <button type="button" class="nav-continent-btn" role="tab" aria-selected="false" data-nav-continent="antarctica">Antarctica</button>
+            </div>
+            <div class="destinations-places-panel" id="navContinentPlaces"></div>
+            <div class="destinations-mega-footer">
+              <a href="destination.html" class="nav-view-all-dest" id="navViewContinentLink">Explore All Destinations &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="packages-dropdown" id="packagesDropdown">
+          <div class="packages-dropdown-control">
+            <a href="packages.html" class="nav-link">Packages</a>
+            <button type="button" class="packages-dropdown-btn" id="packagesDropdownBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="packagesMenu" aria-label="Toggle Packages Menu">
+              <svg class="packages-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <ul class="packages-menu" id="packagesMenu" role="menu" aria-label="Packages">
+            <li role="none"><a class="package-menu-link" href="packages.html?scope=international#tour-packages-options" role="menuitem">International Packages</a></li>
+            <li role="none"><a class="package-menu-link" href="packages.html?scope=domestic#tour-packages-options" role="menuitem">Domestic Packages</a></li>
+            <li role="none"><a class="package-menu-link" href="packages.html?category=honeymoon#tour-packages-options" role="menuitem">Honeymoon Packages</a></li>
+            <li role="none"><a class="package-menu-link" href="packages.html?category=group#tour-packages-options" role="menuitem">Group Tours</a></li>
+            <li role="none"><a class="package-menu-link" href="packages.html?category=family#tour-packages-options" role="menuitem">Family Holidays</a></li>
+            <li role="none"><a class="package-menu-link" href="packages.html?category=luxury#tour-packages-options" role="menuitem">Luxury Holidays</a></li>
+          </ul>
+        </li>
+        <li class="services-dropdown" id="servicesDropdown">
+          <button type="button" class="services-dropdown-btn" id="servicesDropdownBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="servicesMenu">
+            <a href="service.html" class="nav-link">Services</a>
+            <svg class="services-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="services-menu" id="servicesMenu" role="menu" aria-label="Services">
+            <li role="none"><a class="service-menu-link" href="service.html#passport" role="menuitem">Passport Assistance</a></li>
+            <li role="none"><a class="service-menu-link" href="service.html#visa" role="menuitem">Visa Assistance</a></li>
+            <li role="none"><a class="service-menu-link" href="service.html#mice" role="menuitem">MICE Events</a></li>
+            <li role="none"><a class="service-menu-link" href="service.html#forex" role="menuitem">Forex Services</a></li>
+            <li role="none"><a class="service-menu-link" href="service.html#insurance" role="menuitem">Travel Insurance</a></li>
+            <li role="none" class="services-menu-cta"><a class="service-menu-link" href="service.html#all-services" role="menuitem">View All 13 Services</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="contact.html#contact-main" class="capsule-cta">Book a trip</a>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="destinationDetailMain">
+    <section class="about-hero dd-hero" aria-labelledby="ddHeroTitle">
+      <img id="ddHeroBg" src="./assets/Tour.webp" alt="Destination landscape" class="about-hero-bg" decoding="async" fetchpriority="high" />
+      <div class="about-hero-overlay"></div>
+      <div class="about-hero-content">
+        <nav class="wv-breadcrumb" id="ddBreadcrumb" aria-label="Breadcrumb"></nav>
+        <div class="pkg-hero-badge-row">
+          <span class="pkg-hero-badge" id="ddHeroContinent">Destination</span>
+        </div>
+        <h1 id="ddHeroTitle">Destination Travel Guide</h1>
+        <p id="ddHeroIntro">Discover curated experiences, attractions, and tour packages.</p>
+        <div class="about-hero-actions">
+          <a href="#ddPackagesSection" class="hero-cta-primary">
+            <span>View Available Packages</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a id="ddHeroWhatsApp" href="https://wa.me/919500877244" target="_blank" rel="noopener noreferrer" class="hero-cta-whatsapp">
+            <span>WhatsApp Enquiry</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dd-info-section">
+      <div class="explore-container">
+        <div class="dd-overview-grid">
+          <div class="dd-about-card">
+            <span class="about-eyebrow">Destination Overview</span>
+            <h2 id="ddAboutTitle">About Destination</h2>
+            <p id="ddAboutText"></p>
+            <div class="dd-highlights-wrap" id="ddHighlightsList"></div>
+          </div>
+
+          <div class="dd-facts-sidebar">
+            <div class="dd-fact-box">
+              <span class="dd-fact-label">Region / Country</span>
+              <strong id="ddCountry">—</strong>
+            </div>
+            <div class="dd-fact-box">
+              <span class="dd-fact-label">Best Time to Visit</span>
+              <strong id="ddBestTime">—</strong>
+            </div>
+            <div class="dd-fact-box">
+              <span class="dd-fact-label">Available Packages</span>
+              <strong id="ddPkgCount">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="dd-two-col">
+          <article class="dd-list-card">
+            <h3>Popular Tourist Attractions</h3>
+            <ul class="dd-bullet-list" id="ddAttractionsList"></ul>
+          </article>
+          <article class="dd-list-card">
+            <h3>Popular Activities &amp; Experiences</h3>
+            <ul class="dd-bullet-list" id="ddActivitiesList"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="destinations-catalog-section" id="ddPackagesSection">
+      <div class="explore-container">
+        <div class="section-header">
+          <span class="about-eyebrow">Curated Tours</span>
+          <h2 id="ddPackagesHeading">Available Tour Packages</h2>
+        </div>
+        <div class="pkg-options-grid" id="ddPackagesGrid"></div>
+      </div>
+    </section>
+
+    <section class="dd-related-section">
+      <div class="explore-container">
+        <div class="section-header">
+          <span class="about-eyebrow">Keep Exploring</span>
+          <h2>Related Destinations</h2>
+        </div>
+        <div class="continent-places-grid" id="ddRelatedGrid"></div>
+      </div>
+    </section>
+
+    <section class="dd-cta-banner">
+      <div class="explore-container dd-cta-inner">
+        <div>
+          <h2>Ready to Plan Your Trip?</h2>
+          <p>Speak with our Coimbatore travel specialists for flights, visas, hotels, and custom itineraries.</p>
+        </div>
+        <div class="dd-cta-actions">
+          <a id="ddCtaEnquire" href="contact.html#contact-main" class="hero-cta-primary"><span>Enquire Now</span></a>
+          <a id="ddCtaWhatsApp" href="https://wa.me/919500877244" target="_blank" rel="noopener noreferrer" class="hero-cta-whatsapp"><span>Chat on WhatsApp</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo-link"><img src="./assets/logo.webp" alt="Wings Vacation Logo" decoding="async" /></a>
+          <p class="footer-description">Crafting seamless global holidays, corporate MICE retreats, and end-to-end travel services so you can explore every corner of the world with confidence.</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="destination.html">Destinations</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Continents</h3>
+          <ul class="footer-list">
+            <li><a href="destination.html?continent=asia#destinations-catalog">Asia</a></li>
+            <li><a href="destination.html?continent=europe#destinations-catalog">Europe</a></li>
+            <li><a href="destination.html?continent=africa#destinations-catalog">Africa</a></li>
+            <li><a href="destination.html?continent=north-america#destinations-catalog">North America</a></li>
+            <li><a href="destination.html?continent=south-america#destinations-catalog">South America</a></li>
+            <li><a href="destination.html?continent=oceania#destinations-catalog">Oceania</a></li>
+            <li><a href="destination.html?continent=antarctica#destinations-catalog">Antarctica</a></li>
+            <li><a href="destination.html?continent=india#destinations-catalog">India</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Services</h3>
+          <ul class="footer-list">
+            <li><a href="service.html#passport">Passport Assistance</a></li>
+            <li><a href="service.html#visa">Visa Assistance</a></li>
+            <li><a href="service.html#mice">MICE Events</a></li>
+            <li><a href="service.html#forex">Forex Services</a></li>
+            <li><a href="service.html#insurance">Travel Insurance</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact-col">
+          <h3 class="footer-heading">Contact Us</h3>
+          <ul class="footer-contact-list">
+            <li><span>Red Fields, Coimbatore-641045, Tamil Nadu, India</span></li>
+            <li><a href="tel:+919500877244">+91 95008 77244</a></li>
+            <li><a href="mailto:letsfly@wingsvacation.com">letsfly@wingsvacation.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear">2026</span> Wings Vacation. All rights reserved. &bull; <a href="privacy-policy.html">Privacy Policy</a> &bull; <a href="terms.html">Terms &amp; Conditions</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data/destinations-data.js" defer></script>
+  <script src="./data/packages-data.js" defer></script>
+  <script src="./js/data-store.js" defer></script>
+  <script src="./js/common.js" defer></script>
+  <script src="./js/wings-ai.js" defer></script>
+  <script src="./js/destination-detail.js" defer></script>
+</body>
+</html>
