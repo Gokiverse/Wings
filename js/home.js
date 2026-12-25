@@ -25,18 +25,41 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (prefersReducedMotion || saveData || !videoEnabled) return;
       const video = slide.querySelector(".hero-video");
       if (!video) return;
+      video.muted = true;
+      video.playsInline = true;
+
+      const markReady = () => {
+        video.classList.add("is-ready");
+        video.play?.().catch(() => {});
+      };
+
       const src = video.getAttribute("data-src");
       if (src && !video.querySelector("source")) {
         const source = document.createElement("source");
         source.src = src;
         source.type = "video/mp4";
         video.appendChild(source);
-        video.addEventListener("canplay", () => video.classList.add("is-ready"), { once: true });
-        video.addEventListener("error", () => video.classList.remove("is-ready"), { once: true });
+
+        const onMediaError = () => {
+          // If v1/v2/v5 is not yet uploaded on remote host, fall back to v3.mp4 which is in repo
+          if (source.getAttribute("src") !== "./assets/v3.mp4") {
+            source.src = "./assets/v3.mp4";
+            video.load();
+          } else {
+            video.classList.remove("is-ready");
+          }
+        };
+
+        video.addEventListener("loadeddata", markReady, { once: true });
+        video.addEventListener("canplay", markReady, { once: true });
+        source.addEventListener("error", onMediaError, { once: true });
+        video.addEventListener("error", onMediaError, { once: true });
         video.load();
+      } else if (video.readyState >= 2) {
+        markReady();
+      } else {
+        video.play?.().catch(() => {});
       }
-      video.currentTime = 0;
-      video.play?.().catch(() => {});
     }
 
     function showSlide(index) {
@@ -77,16 +100,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     showSlide(0);
     startAutoPlay();
 
-    // Defer video network fetching until after initial paint & window load
+    // Defer video network fetching until right after initial paint
     if (!prefersReducedMotion && !saveData) {
       const enableVideos = () => {
         videoEnabled = true;
         loadSlideVideo(slides[currentIndex]);
       };
       if (document.readyState === "complete") {
-        (window.requestIdleCallback || setTimeout)(enableVideos, 800);
+        setTimeout(enableVideos, 150);
       } else {
-        window.addEventListener("load", () => (window.requestIdleCallback || setTimeout)(enableVideos, 800), { once: true });
+        window.addEventListener("load", () => setTimeout(enableVideos, 150), { once: true });
       }
     }
   }
