@@ -17,6 +17,27 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (slides.length > 0 && dots.length === slides.length && prevBtn && nextBtn) {
     let currentIndex = 0;
     let autoPlayTimer = null;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    let videoEnabled = false;
+
+    function loadSlideVideo(slide) {
+      if (prefersReducedMotion || saveData || !videoEnabled) return;
+      const video = slide.querySelector(".hero-video");
+      if (!video) return;
+      const src = video.getAttribute("data-src");
+      if (src && !video.querySelector("source")) {
+        const source = document.createElement("source");
+        source.src = src;
+        source.type = "video/mp4";
+        video.appendChild(source);
+        video.addEventListener("canplay", () => video.classList.add("is-ready"), { once: true });
+        video.addEventListener("error", () => video.classList.remove("is-ready"), { once: true });
+        video.load();
+      }
+      video.currentTime = 0;
+      video.play?.().catch(() => {});
+    }
 
     function showSlide(index) {
       currentIndex = (index + slides.length) % slides.length;
@@ -26,8 +47,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         slide.classList.toggle("active", isActive);
         if (video) {
           if (isActive) {
-            video.currentTime = 0;
-            video.play?.().catch(() => {});
+            loadSlideVideo(slide);
           } else {
             video.pause?.();
           }
@@ -56,6 +76,19 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     showSlide(0);
     startAutoPlay();
+
+    // Defer video network fetching until after initial paint & window load
+    if (!prefersReducedMotion && !saveData) {
+      const enableVideos = () => {
+        videoEnabled = true;
+        loadSlideVideo(slides[currentIndex]);
+      };
+      if (document.readyState === "complete") {
+        (window.requestIdleCallback || setTimeout)(enableVideos, 800);
+      } else {
+        window.addEventListener("load", () => (window.requestIdleCallback || setTimeout)(enableVideos, 800), { once: true });
+      }
+    }
   }
 
   /* ===========================

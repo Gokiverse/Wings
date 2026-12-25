@@ -53,9 +53,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="preload" as="style" href="style.css" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="./css/wings-ai.css" />
+  <link rel="preload" as="image" href="./assets/swiss.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="style.min.css" />
+  <link rel="stylesheet" href="./css/wings-ai.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 </head>
 
@@ -176,9 +176,8 @@
       <div class="carousel-track">
         <!-- Slide 1 -->
         <div class="carousel-slide active">
-          <video class="hero-video" muted loop playsinline autoplay preload="metadata">
-            <source src="./assets/v1.mp4" type="video/mp4" />
-          </video>
+          <img src="./assets/swiss.webp" alt="Swiss Alps travel destination" class="hero-poster" width="1600" height="900" fetchpriority="high" decoding="async" />
+          <video class="hero-video" muted loop playsinline preload="none" poster="./assets/swiss.webp" data-src="./assets/v1.mp4"></video>
           <div class="hero-overlay"></div>
           <div class="hero-content">
             <h1>Your Journey Begins With Wings Vacation.</h1>
@@ -192,9 +191,8 @@
 
         <!-- Slide 2 -->
         <div class="carousel-slide">
-          <video class="hero-video" muted loop playsinline preload="none">
-            <source src="./assets/v2.mp4" type="video/mp4" />
-          </video>
+          <img src="./assets/bali.webp" alt="Bali rice terraces" class="hero-poster" width="1600" height="900" loading="lazy" decoding="async" />
+          <video class="hero-video" muted loop playsinline preload="none" poster="./assets/bali.webp" data-src="./assets/v2.mp4"></video>
           <div class="hero-overlay"></div>
           <div class="hero-content">
             <h1>Where Every Mile Feels Like Magic</h1>
@@ -204,9 +202,8 @@
 
         <!-- Slide 3 -->
         <div class="carousel-slide">
-          <video class="hero-video" muted loop playsinline preload="none">
-            <source src="./assets/v3.mp4" type="video/mp4" />
-          </video>
+          <img src="./assets/paris.webp" alt="Paris Eiffel Tower" class="hero-poster" width="1600" height="900" loading="lazy" decoding="async" />
+          <video class="hero-video" muted loop playsinline preload="none" poster="./assets/paris.webp" data-src="./assets/v3.mp4"></video>
           <div class="hero-overlay"></div>
           <div class="hero-content">
             <h1>Curated Escapes. Effortless Travel.</h1>
@@ -216,9 +213,8 @@
 
         <!-- Slide 4 -->
         <div class="carousel-slide">
-          <video class="hero-video" muted loop playsinline preload="none">
-            <source src="./assets/v4.mp4" type="video/mp4" />
-          </video>
+          <img src="./assets/capi.webp" alt="Cappadocia hot air balloons" class="hero-poster" width="1600" height="900" loading="lazy" decoding="async" />
+          <video class="hero-video" muted loop playsinline preload="none" poster="./assets/capi.webp" data-src="./assets/v4.mp4"></video>
           <div class="hero-overlay"></div>
           <div class="hero-content">
             <h1>Experience Living Culture</h1>
@@ -228,9 +224,8 @@
 
         <!-- Slide 5 -->
         <div class="carousel-slide">
-          <video class="hero-video" muted loop playsinline preload="none">
-            <source src="./assets/v5.mp4" type="video/mp4" />
-          </video>
+          <img src="./assets/taj.webp" alt="Taj Mahal Agra India" class="hero-poster" width="1600" height="900" loading="lazy" decoding="async" />
+          <video class="hero-video" muted loop playsinline preload="none" poster="./assets/taj.webp" data-src="./assets/v5.mp4"></video>
           <div class="hero-overlay"></div>
           <div class="hero-content">
             <h1>Your Next Stamp Awaits</h1>
@@ -1143,7 +1138,7 @@ Thank you Mr.Anand for putting together such a collective itinerary and coordina
         <!-- Column 1: Logo, Brand Name & Description -->
         <div class="footer-brand">
           <a href="#home" class="footer-logo-link">
-            <img src="./assets/logo.webp" alt="Wings Vacation Logo"  decoding="async" fetchpriority="high" />
+            <img src="./assets/logo.webp" alt="Wings Vacation Logo" loading="lazy" decoding="async" width="160" height="52" />
           </a>
           <p class="footer-description">
             Crafting seamless global holidays, corporate MICE retreats, and end-to-end travel services so you can
@@ -1268,7 +1263,7 @@ Thank you Mr.Anand for putting together such a collective itinerary and coordina
     </div>
   </footer>
   <script src="./data/destinations-data.js" defer></script>
-  <script src="./data/packages-data.js" defer></script>
+  <script src="./data/packages-summary.js" defer></script>
   <script src="./js/data-store.js" defer></script>
   <script src="./js/common.js" defer></script>
   <script src="./js/wings-ai.js" defer></script>

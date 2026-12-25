@@ -36,6 +36,8 @@
     if (!cache.packages) {
       if (global.__WINGS_PACKAGES__) {
         cache.packages = global.__WINGS_PACKAGES__;
+      } else if (global.__WINGS_PACKAGES_SUMMARY__) {
+        cache.packages = global.__WINGS_PACKAGES_SUMMARY__;
       } else {
         cache.packages = await loadJson("./data/packages.json");
       }
